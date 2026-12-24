@@ -4,7 +4,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../js/public-config.js';
 // 'live' = the real backend (Supabase) whenever js/public-config.js has a project URL and key.
 // 'mock' = the browser-only prototype (data in localStorage, emails shown in the Dev mailbox). Automated tests force it with window.TP_FORCE_MOCK = true.
 // To go back to the prototype for a demo, set USE_LIVE to false.
-const USE_LIVE = true;
+const USE_LIVE = false;   // v30 GitHub demo: the investor and admin pages run the browser-only prototype with sample investors and the Dev mailbox. Set to true for the real backend (docs/DEPLOY_LIVE.md).
 const forced = typeof window !== 'undefined' && window.TP_FORCE_MOCK === true;
 export const CONFIG = {
   mode: USE_LIVE && !forced && SUPABASE_URL && SUPABASE_ANON_KEY ? 'live' : 'mock',
